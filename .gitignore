@@ -1,0 +1,134 @@
+# grubchit-pro .gitignore
+# last updated: sometime in feb, will update again when dave screws up again
+# dave if you commit another .env file I will personally revoke your git access
+# see also: the incident on 2025-11-03. you know what you did.
+
+# ===== secrets / env / the dave zone =====
+.env
+.env.*
+.env.local
+.env.production
+.env.staging
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/secrets.yml
+config/database.yml
+# esto también, por favor
+credentials.json
+service-account*.json
+*_rsa
+*_rsa.pub
+# TODO: ask Priya if we can just block *.json entirely — probably not
+
+# ===== python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+pip-log.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+# 不要提交这些，谢谢
+*.sqlite3
+*.db-journal
+
+# ===== node / frontend stuff =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+.nuxt/
+dist/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# ===== editors / IDE hell =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# бля, опять эти файлы от jetbrains
+*.iml
+.project
+.classpath
+
+# ===== os garbage =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# ===== logs / runtime =====
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+.tmp/
+# CR-2291 — the meal ticket audit logs were somehow 4GB. never again.
+audit_logs_local/
+local_reports/
+
+# ===== docker local overrides =====
+docker-compose.override.yml
+# keep the example, not the real one
+!docker-compose.example.yml
+
+# ===== terraform / infra =====
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+# JIRA-8827 — marcus accidentally pushed prod tfstate with rds creds inside
+# we rotated everything but still. come on marcus.
+crash.log
+override.tf
+override.tf.json
+
+# ===== migrations / local dev artifacts =====
+*.pyc
+migrations/versions/__pycache__/
+instance/
+# the sqlite dev db that nobody should ever commit
+grubchit_dev.db
+grubchit_test.db
+*.sqlite
+
+# ===== misc project-specific junk =====
+static/collected/
+media/uploads/
+facility_export_*.csv
+inmate_roster_*.xlsx
+# NEVER commit these — HIPAA-adjacent, Fatima was very clear about this
+# see compliance/data-handling.md (if it exists yet, TODO)
+kitchen_audit_*.pdf
+meal_cost_reports/local/
